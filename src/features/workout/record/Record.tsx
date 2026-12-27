@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { Minus, Plus, Ellipsis } from "lucide-react";
+import { Minus, Plus, Ellipsis, Check } from "lucide-react";
 import { ExerciseField } from "../exercise-field/ExerciseField";
 import { type Entry } from "../service";
 import { EntryRow } from "../entry-row/EntryRow";
@@ -81,12 +81,12 @@ export default function RecordPage() {
             <button
               type="button"
               className={s.record__assist}
-              role="switch"
               aria-label="補助"
-              aria-checked={r.assist}
+              aria-pressed={r.assist}
               onClick={() => r.changeAssist(!r.assist)}
             >
-              <span>{r.assist ? "補助あり" : "補助なし"}</span>
+              {r.assist && <Check size="1em" aria-hidden="true" />}
+              {r.assist ? "補助あり" : "補助なし"}
             </button>
             <button
               className={s.record__save}

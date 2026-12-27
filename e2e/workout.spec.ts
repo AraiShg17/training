@@ -20,13 +20,17 @@ test("記録・上書き・表示・削除", async ({ page: p }) => {
   await p.getByLabel("スクワットの操作").click();
   await click("スクワットを編集");
   await weight.fill("32.5");
-  const assist = p.getByRole("switch", { name: "補助", exact: true });
+  const assist = p.getByRole("button", { name: "補助", exact: true });
   await expect(assist).toHaveText("補助なし");
+  await expect(assist.locator("svg")).toHaveCount(0);
+  const offWidth = await assist.evaluate((el) => el.clientWidth);
   await assist.click();
   await expect(assist).toHaveText("補助あり");
-  await expect(assist).toHaveAttribute("aria-checked", "true");
+  await expect(assist.locator("svg")).toBeVisible();
+  expect(await assist.evaluate((el) => el.clientWidth)).toBe(offWidth);
+  await expect(assist).toHaveAttribute("aria-pressed", "true");
   await click("上書き記録");
-  await expect(assist).toHaveAttribute("aria-checked", "false");
+  await expect(assist).toHaveAttribute("aria-pressed", "false");
   await p.getByText("グラフ", { exact: true }).click();
   await expect(p.locator(".recharts-line-dot")).toHaveCount(1, {
     timeout: 15000,
@@ -108,10 +112,10 @@ test("種目欄の寸法を揃え、重量と補助を切り替える", async ({
   }
   await page.getByRole("button", { name: "重量を減らす" }).click();
   await expect(weight).toHaveValue("10");
-  const assist = page.getByRole("switch", { name: "補助", exact: true });
+  const assist = page.getByRole("button", { name: "補助", exact: true });
   await assist.click();
   await assist.click();
-  await expect(assist).toHaveAttribute("aria-checked", "false");
+  await expect(assist).toHaveAttribute("aria-pressed", "false");
   await page.getByRole("button", { name: "記録" }).click();
   await expect(page.locator("article")).toContainText("10 kg");
   await page.getByRole("link", { name: "グラフ" }).click();
@@ -327,7 +331,7 @@ test("タップだけでタブを移動し、入力中の記録を保持する",
     await add(page, "ダンベル");
     const weight = page.getByLabel("重量", { exact: true });
     await weight.fill("12.5");
-    const assist = page.getByRole("switch", { name: "補助", exact: true });
+    const assist = page.getByRole("button", { name: "補助", exact: true });
     await assist.tap();
     await swipe(280, 600, -190);
     await expect(current).toHaveText("記録");
@@ -340,7 +344,7 @@ test("タップだけでタブを移動し、入力中の記録を保持する",
     await page.getByRole("link", { name: "記録" }).tap();
     await expect(current).toHaveText("記録");
     await expect(weight).toHaveValue("12.5");
-    await expect(assist).toHaveAttribute("aria-checked", "true");
+    await expect(assist).toHaveAttribute("aria-pressed", "true");
     await expect(
       page.getByRole("button", { name: "種目：ダンベル" }),
     ).toBeVisible();

@@ -24,15 +24,15 @@ it("保存失敗時は入力を保持して再試行できる", async () => {
   fireEvent.click(await screen.findByLabelText("ベンチ"));
   expect(hidePopover).toHaveBeenCalledTimes(1);
   fireEvent.click(screen.getByLabelText("重量を増やす"));
-  const toggle = screen.getByRole("switch", { name: "補助" });
+  const toggle = screen.getByRole("button", { name: "補助" });
   fireEvent.click(toggle);
   fireEvent.click(screen.getByText("記録"));
   await screen.findByRole("alert");
-  expect(toggle.getAttribute("aria-checked")).toBe("true");
+  expect(toggle.getAttribute("aria-pressed")).toBe("true");
   expect(screen.getByLabelText<HTMLInputElement>("重量").value).toBe("30");
   fireEvent.click(screen.getByText("記録"));
   await waitFor(() =>
-    expect(toggle.getAttribute("aria-checked")).toBe("false"),
+    expect(toggle.getAttribute("aria-pressed")).toBe("false"),
   );
   expect(write).toHaveBeenCalledTimes(2);
 });
