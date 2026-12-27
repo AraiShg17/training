@@ -81,10 +81,12 @@ export default function RecordPage() {
             <button
               type="button"
               className={s.record__assist}
-              aria-pressed={r.assist}
+              role="switch"
+              aria-label="補助"
+              aria-checked={r.assist}
               onClick={() => r.changeAssist(!r.assist)}
             >
-              補助あり
+              <span>{r.assist ? "補助あり" : "補助なし"}</span>
             </button>
             <button
               className={s.record__save}

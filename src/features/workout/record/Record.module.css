@@ -89,17 +89,47 @@
 }
 
 .record__assist {
-  min-height: var(--control-height);
-  padding-inline: var(--space-4);
-  border-radius: var(--radius-md);
-  font-weight: 600;
+  --thumb-size: 1.5rem;
+  --inset: var(--space-2);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-block-size: var(--control-height);
+  inline-size: calc(4em + var(--thumb-size) + 3 * var(--inset));
+  padding-inline: var(--inset);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
   background: var(--color-surface-hover);
   color: var(--color-text-secondary);
 }
 
-.record__assist[aria-pressed="true"] {
+.record__assist::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--inset);
+  inline-size: var(--thumb-size);
+  block-size: var(--thumb-size);
+  border-radius: 50%;
+  background: var(--color-text);
+}
+
+.record__assist[aria-checked="true"] {
+  justify-content: flex-start;
   background: var(--color-assist-bg);
   color: var(--color-assist-text);
+}
+
+.record__assist[aria-checked="true"]::before {
+  inset-inline-start: calc(100% - var(--thumb-size) - var(--inset));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .record__assist::before {
+    transition: inset-inline-start var(--duration-standard) ease-in-out;
+  }
 }
 
 .record__save {
@@ -179,7 +209,11 @@
 }
 
 @media (forced-colors: active) {
-  .record__assist[aria-pressed="true"] {
+  .record__assist::before {
+    border: 2px solid ButtonText;
+  }
+
+  .record__assist[aria-checked="true"] {
     background: Highlight;
     color: HighlightText;
   }
