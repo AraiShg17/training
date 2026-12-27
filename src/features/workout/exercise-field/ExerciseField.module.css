@@ -1,0 +1,263 @@
+.exercise-field__control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  text-align: start;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+.exercise-field__arrow {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+.exercise-field:has(:popover-open) .exercise-field__arrow {
+  rotate: 180deg;
+}
+
+.exercise-field__panel {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(calc(100% - 2rem), var(--content-width));
+  max-height: 70dvh;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow: clip;
+  overscroll-behavior: contain;
+}
+
+.exercise-field__panel:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.exercise-field__panel::backdrop {
+  background: var(--color-scrim);
+}
+
+@supports (top: anchor(bottom)) and (width: anchor-size(width)) {
+  .exercise-field__control {
+    anchor-name: --exercise-control;
+  }
+
+  .exercise-field__panel {
+    position-anchor: --exercise-control;
+    inset: auto;
+    margin: 0;
+    left: anchor(left);
+    top: calc(anchor(bottom) + var(--space-2));
+    width: anchor-size(width);
+    max-height: 60dvh;
+  }
+}
+
+.exercise-field__search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3) var(--space-2);
+  color: var(--color-text-secondary);
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-md);
+}
+
+.exercise-field__input {
+  flex: 1;
+  min-height: var(--touch-target);
+  background: transparent;
+  border: none;
+  color: var(--color-text);
+}
+
+.exercise-field__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.exercise-field__add {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.exercise-field__list {
+  position: relative;
+  min-height: 0;
+  max-height: min(45dvh, 20rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.exercise-field__list:not(:has(.exercise-field__option, p)) {
+  display: none;
+}
+
+.exercise-field__search + .exercise-field__list {
+  margin-top: var(--space-2);
+}
+
+.exercise-field__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.exercise-field__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.exercise-field__option:has(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.exercise-field__option:has(:checked) {
+  font-weight: 600;
+  color: var(--color-accent-text);
+  background: var(--color-accent-subtle);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .exercise-field__arrow {
+    transition: rotate var(--duration-standard) ease;
+  }
+
+  .exercise-field__panel {
+    opacity: 0;
+    translate: 0 -6px;
+    transition:
+      opacity var(--duration-fast),
+      translate var(--duration-standard),
+      display var(--duration-standard) allow-discrete,
+      overlay var(--duration-standard) allow-discrete;
+  }
+
+  .exercise-field__panel:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .exercise-field__panel:popover-open {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .exercise-field__option:has(:checked) {
+    text-decoration: underline;
+  }
+}
+
+/* 押下中の行と確定済みの行を分け、選択は標準のクリックに任せる。 */
+.exercise-field__option[data-pressed] {
+  background: var(--color-accent-subtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .exercise-field__option:hover:not(:has(:checked)) {
+    background: var(--color-surface-hover);
+  }
+}
+
+@supports (top: anchor(top)) and (height: anchor-size(height)) {
+  .exercise-field__list {
+    isolation: isolate;
+  }
+
+  .exercise-field__list::after {
+    position: absolute;
+    position-anchor: --exercise-target;
+    inset-inline: 0;
+    top: anchor(top);
+    height: anchor-size(height);
+    pointer-events: none;
+    z-index: -1;
+    border-radius: var(--radius-md);
+    background: var(--color-accent-subtle);
+  }
+
+  .exercise-field__list:has([data-pressed])
+    .exercise-field__option[data-pressed] {
+    anchor-name: --exercise-target;
+    background: transparent;
+  }
+
+  .exercise-field__list:has([data-pressed])::after {
+    content: "";
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .exercise-field__option:has(:checked) {
+      background: transparent;
+    }
+
+    .exercise-field__list:not(:has([data-pressed]))
+      .exercise-field__option:has(:checked) {
+      anchor-name: --exercise-target;
+    }
+
+    .exercise-field__list:has(:checked)::after {
+      content: "";
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .exercise-field__option:hover:not(:has(:checked)) {
+      background: transparent;
+    }
+
+    .exercise-field__list:not(:has([data-pressed]))
+      .exercise-field__option:hover {
+      anchor-name: --exercise-target;
+    }
+
+    .exercise-field__list:not(:has([data-pressed])):has(
+        .exercise-field__option:hover
+      )::after {
+      content: "";
+      background: var(--color-surface-hover);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .exercise-field__list::after {
+      transition:
+        top var(--duration-fast) ease,
+        height var(--duration-fast) ease;
+    }
+
+    .exercise-field__list:has([data-pressed]):not(:has(:checked))::after {
+      animation: slide-in var(--duration-fast) ease-out;
+    }
+  }
+}
+
+@keyframes slide-in {
+  from {
+    translate: -100% 0;
+  }
+}

@@ -1,0 +1,8 @@
+node_modules
+.next
+.next-test
+.git
+.env*
+*.tsbuildinfo
+test-results
+firestore.local.rules

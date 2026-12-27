@@ -1,0 +1,1 @@
+{ "firestore": [{ "database": "training", "rules": "firestore.local.rules" }] }

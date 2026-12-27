@@ -1,0 +1,12 @@
+[
+  {
+    "name": "protect-live",
+    "action": { "type": "Keep" },
+    "condition": { "tagState": "tagged", "tagPrefixes": ["live"] }
+  },
+  {
+    "name": "expire-old",
+    "action": { "type": "Delete" },
+    "condition": { "tagState": "any", "olderThan": "86400s" }
+  }
+]

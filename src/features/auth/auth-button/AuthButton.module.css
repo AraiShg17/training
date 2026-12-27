@@ -1,0 +1,9 @@
+.auth-button {
+  min-block-size: var(--control-height);
+  width: 100%;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  background: var(--color-google-bg);
+  color: var(--color-google-text);
+  border: 0;
+}

@@ -1,0 +1,12 @@
+.login {
+  max-width: 20rem;
+  margin-inline: auto;
+  display: grid;
+  align-content: center;
+  min-height: 80svh;
+  text-align: center;
+}
+
+.login__title {
+  margin-bottom: var(--space-6);
+}

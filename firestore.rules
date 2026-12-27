@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verifiedGoogle() {
+      return database == 'training' && request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() == 'OWNER_EMAIL';
+    }
+    match /trainingConfig/owner {
+      allow get: if verifiedGoogle();
+    }
+    match /trainingUsers/{uid} {
+      function owner() {
+        return verifiedGoogle() && request.auth.uid == uid;
+      }
+      function validTime() {
+        return request.resource.data.createdAt == (request.method == 'create' ? request.time : resource.data.createdAt);
+      }
+      match /exercises/{id} {
+        allow read: if owner();
+        allow create, update: if owner() && validTime()
+          && request.resource.data.keys().hasOnly(['name','createdAt','lastUsedAt'])
+          && request.resource.data.lastUsedAt == request.time
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+          && (request.method == 'create' || resource.data.name == request.resource.data.name);
+      }
+      match /workoutRecords/{id} {
+        function valid(r) {
+          return r.keys().hasOnly(['exerciseId','date','kg','assisted','createdAt','updatedAt'])
+            && r.exerciseId is string && r.exerciseId.matches('ex_[^/]{1,720}')
+            && r.date is string && r.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+            && id == r.date + '_' + r.exerciseId
+            && r.kg is number && r.kg > 0 && r.kg <= 1000
+            && r.assisted is bool && r.updatedAt == request.time
+            && existsAfter(/databases/$(database)/documents/trainingUsers/$(uid)/exercises/$(r.exerciseId));
+        }
+        allow read, delete: if owner();
+        allow create, update: if owner() && validTime() && valid(request.resource.data);
+      }
+    }
+  }
+}
