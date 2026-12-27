@@ -4,7 +4,7 @@ import {
   getAuth,
   onAuthStateChanged,
   GoogleAuthProvider,
-  signInWithPopup,
+  signInWithCredential,
   signOut,
   type User,
 } from "firebase/auth";
@@ -98,14 +98,15 @@ export async function checkAccess(
     return `Firestore の権限確認に失敗しました（${code}）。`;
   }
 }
-export async function authenticate() {
+export async function authenticate(idToken?: string) {
   if (mock) {
     sessionStorage.login = "1";
     window.dispatchEvent(new Event("account"));
     return;
   }
-  const auth = getAuth(app());
-  const provider = new GoogleAuthProvider();
-  provider.setCustomParameters({ prompt: "select_account" });
-  await signInWithPopup(auth, provider);
+  if (!idToken) throw new Error("Missing Google ID token");
+  await signInWithCredential(
+    getAuth(app()),
+    GoogleAuthProvider.credential(idToken),
+  );
 }

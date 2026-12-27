@@ -21,11 +21,11 @@ export function useAccount() {
 }
 export function useLogin() {
   const [state, set] = useState("idle");
-  async function run() {
+  async function run(idToken?: string) {
     if (state === "busy") return;
     set("busy");
     try {
-      await authenticate();
+      await authenticate(idToken);
       set("idle");
     } catch {
       set("error");
