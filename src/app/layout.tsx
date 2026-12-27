@@ -3,8 +3,8 @@ import "../styles/tokens.css";
 import "../styles/globals.css";
 export const viewport = { viewportFit: "cover" };
 export const metadata = {
-  title: "Lift Log | トレーニング記録",
-  appleWebApp: { capable: true },
+  title: "Wellness",
+  appleWebApp: { capable: true, title: "Wellness" },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
