@@ -4,7 +4,7 @@
 
 ## ローカル起動
 
-Node.js 24 以上を推奨。npm ci の後、.env.example を .env.local にコピーし、Firebase Web アプリの apiKey と appId を設定する。npm run dev で http://localhost:3000 を開く。通常起動は本番データに接続する。
+Node.js 24 以上を推奨。npm ci の後、npm run dev で http://localhost:3000 を開く。通常起動は本番データに接続する。
 
 Firebase プロジェクト home-items-app（714015956955）の Authentication で Google を有効化し、localhost と公開先のホストを承認済みドメインに追加する。Firestore は Native モードの名前付き DB training を使用する。trainingUsers/{uid} の下に exercises と workoutRecords を保存する。
 
@@ -18,7 +18,7 @@ npm run lint、npm run typecheck、npm test、npm run build を実行する。�
 
 - home-items-app の Cloud Build に GitHub の AraiShg17/training を接続し、ブランチ `^master$` への push に `cloudbuild.yaml` を指定する。
 - 東京リージョンの専用 Artifact Registry（Docker、可変タグ）と Cloud Run サービス名は training を仮設定。必要なら _REGION、_REPO、_SERVICE を変更する。
-- トリガーに _FIREBASE_API_KEY と _FIREBASE_APP_ID を設定する。ビルド用アカウントには対象リポジトリへの書き込み、ログ出力、対象サービスへのデプロイと公開設定、実行用アカウントの使用に必要な権限を付与する。
+- Firebase Web アプリの設定は src/features/auth/firebase.ts に置く。ビルド用アカウントには対象リポジトリへの書き込み、ログ出力、対象サービスへのデプロイと公開設定、実行用アカウントの使用に必要な権限を付与する。
 - 初回デプロイ完了後、対象イメージの live タグを確認する。専用リポジトリだけに cleanup.json のポリシーをドライランで検証してから適用する。成功時のみ live を付け替え、他のイメージは1日経過後に定期削除する。同時デプロイは避ける。
 
 ## 利用者を本人に限定する

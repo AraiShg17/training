@@ -14,8 +14,8 @@ const config = {
   projectId: "home-items-app",
   authDomain: "home-items-app.firebaseapp.com",
   messagingSenderId: "714015956955",
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  apiKey: "AIzaSyAo7JvRGWfFiqnKS-7MhYGFYZi6uBGdAMA",
+  appId: "1:714015956955:web:55cec2e8257f82a1e4d1fe",
 };
 export const configured = !!(config.apiKey && config.appId);
 export const app = () =>

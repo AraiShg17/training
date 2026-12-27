@@ -11,10 +11,6 @@ steps:
   - name: gcr.io/cloud-builders/docker
     args:
       - build
-      - --build-arg
-      - NEXT_PUBLIC_FIREBASE_API_KEY=${_FIREBASE_API_KEY}
-      - --build-arg
-      - NEXT_PUBLIC_FIREBASE_APP_ID=${_FIREBASE_APP_ID}
       - -t
       - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$COMMIT_SHA
       - .
