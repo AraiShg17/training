@@ -29,6 +29,8 @@ steps:
       - --region=${_REGION}
       - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$COMMIT_SHA
       - --min-instances=0
+      - --max=1
+      - --memory=256Mi
       - --service-account=training-runtime@${PROJECT_ID}.iam.gserviceaccount.com
       - --quiet
   - name: gcr.io/cloud-builders/docker
